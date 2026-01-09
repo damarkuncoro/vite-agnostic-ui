@@ -191,6 +191,57 @@ import { uiSizes, uiIntents } from '@damarkuncoro/agnostic-ui-contract-core'
 // uiIntents: ['primary', 'secondary', 'success', 'danger']
 ```
 
+## 🗺️ **Demo App Roadmap**
+
+### **🎯 Current Features (v1.0.0) - COMPLETED ✅**
+- ✅ **Button Showcase**: All intent × size combinations (12 variants)
+- ✅ **Interactive Counter**: Increment/decrement with state management
+- ✅ **Text Input Demo**: Real-time updates with controlled components
+- ✅ **System Information**: Available design tokens and architecture details
+- ✅ **TailwindCSS Integration**: Utility-first CSS framework
+- ✅ **Responsive Design**: Mobile-first responsive layout
+- ✅ **TypeScript Integration**: Full type safety demonstration
+
+### **🚀 **Upcoming Features (v1.1.0 - Q1 2026)**
+
+#### **Phase 1: Enhanced Components**
+- 🔄 **Form Components**: Select, Checkbox, Radio, Textarea demos
+- 🔄 **Feedback Components**: Alert, Toast, Modal, Tooltip examples
+- 🔄 **Layout Components**: Grid, Flex, Container system demos
+- 🔄 **Advanced Button States**: Loading, disabled, focus states
+
+#### **Phase 2: Interactive Features**
+- 🔄 **Theme Switcher**: Runtime theme switching (Core ↔ Retro)
+- 🔄 **Component Playground**: Interactive prop exploration
+- 🔄 **Accessibility Demo**: Screen reader and keyboard navigation
+- 🔄 **Performance Metrics**: Bundle size and render performance
+
+#### **Phase 3: Developer Tools**
+- 🔄 **Code Examples**: Copy-paste ready code snippets
+- 🔄 **API Documentation**: Inline component documentation
+- 🔄 **Type Definitions**: Display TypeScript interfaces
+- 🔄 **Usage Analytics**: Component usage tracking
+
+### **🎨 **Future Enhancements (v2.0.0 - Q2 2026)**
+
+#### **Multi-Framework Demos**
+- 🔄 **Vue Integration**: Vue 3 Composition API demo
+- 🔄 **Angular Integration**: Angular standalone components
+- 🔄 **Svelte Integration**: Svelte component examples
+- 🔄 **Framework Comparison**: Side-by-side framework demos
+
+#### **Advanced Features**
+- 🔄 **Design Token Editor**: Visual theme customization
+- 🔄 **Component Generator**: CLI-generated component demos
+- 🔄 **Testing Playground**: Component testing examples
+- 🔄 **Performance Dashboard**: Real-time performance monitoring
+
+#### **Enterprise Features**
+- 🔄 **Design System Governance**: Usage analytics and compliance
+- 🔄 **Automated Testing**: Visual regression testing
+- 🔄 **Documentation Generator**: Auto-generated component docs
+- 🔄 **Migration Assistant**: Legacy system upgrade guides
+
 ## 🎯 Learning Objectives
 
 This demo helps developers understand:
