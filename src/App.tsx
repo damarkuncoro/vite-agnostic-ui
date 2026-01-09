@@ -6,24 +6,70 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
   const [inputValue, setInputValue] = useState('')
+  const [currentThemeName, setCurrentThemeName] = useState<'core' | 'retro'>('core')
+  const [isLoading, setIsLoading] = useState(false)
 
   // Local arrays for demo (normally imported from contract-core)
   const uiSizes = ['xs', 'sm', 'md', 'lg', 'xl']
   const uiIntents = ['primary', 'secondary', 'success', 'danger']
 
-  const currentTheme = {
-    ...themeCore,
-    tokens: {
-      ...themeCore.tokens,
-      radius: {
-        none: '0',
-        sm: '0.125rem',
-        md: '0.375rem',
-        lg: '0.5rem',
-        full: '9999px'
+  // Button click handler with loading effect
+  const handleButtonClick = async (action: () => void) => {
+    if (isLoading) return
+    setIsLoading(true)
+    action()
+    setTimeout(() => setIsLoading(false), 200) // Brief loading state
+  }
+
+  // Theme switching logic
+  const themes = {
+    core: {
+      ...themeCore,
+      tokens: {
+        ...themeCore.tokens,
+        radius: {
+          none: '0',
+          sm: '0.125rem',
+          md: '0.375rem',
+          lg: '0.5rem',
+          full: '9999px'
+        }
+      }
+    },
+    retro: {
+      ...themeCore,
+      tokens: {
+        ...themeCore.tokens,
+        color: {
+          ...themeCore.tokens.color,
+          palette: {
+            ...themeCore.tokens.color.palette,
+            primary: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              300: '#fca5a5',
+              400: '#f87171',
+              500: '#d35400', // Retro orange
+              600: '#b74100',
+              700: '#9a3400',
+              800: '#7f2a00',
+              900: '#662100'
+            }
+          }
+        },
+        radius: {
+          none: '0',
+          sm: '0.125rem',
+          md: '0.375rem',
+          lg: '0.5rem',
+          full: '9999px'
+        }
       }
     }
-  } // Add missing radius property
+  }
+
+  const currentTheme = themes[currentThemeName]
 
   return (
     <UiProvider theme={currentTheme}>
@@ -32,8 +78,26 @@ function App() {
           <h1>🚀 Agnostic UI Demo</h1>
           <p>Framework-agnostic, type-safe component system</p>
 
-          <div className="theme-info">
-            <p>Using <strong>Agnostic UI Core Theme</strong> with framework-agnostic design tokens</p>
+          {/* Theme Switcher */}
+          <div className="theme-switcher">
+            <div className="theme-buttons">
+              <button
+                className={`theme-btn ${currentThemeName === 'core' ? 'active' : ''}`}
+                onClick={() => setCurrentThemeName('core')}
+              >
+                Core Theme
+              </button>
+              <button
+                className={`theme-btn ${currentThemeName === 'retro' ? 'active' : ''}`}
+                onClick={() => setCurrentThemeName('retro')}
+              >
+                Retro Theme
+              </button>
+            </div>
+            <div className="theme-info">
+              <p>Current: <strong>{currentThemeName === 'core' ? 'Modern Blue' : 'Retro Orange'}</strong></p>
+              <p>Framework-agnostic design tokens with runtime theme switching</p>
+            </div>
           </div>
         </div>
 
@@ -48,9 +112,10 @@ function App() {
                     key={`${intent}-${size}`}
                     intent={intent as any}
                     size={size as any}
-                    onClick={() => setCount(count + 1)}
+                    onClick={() => handleButtonClick(() => setCount(count + 1))}
+                    disabled={isLoading}
                   >
-                    {intent} {size}
+                    {isLoading ? '...' : `${intent} ${size}`}
                   </Button>
                 ))}
               </div>
@@ -83,9 +148,10 @@ function App() {
             <Button
               intent="secondary"
               size="lg"
-              onClick={() => setCount(count - 1)}
+              onClick={() => handleButtonClick(() => setCount(count - 1))}
+              disabled={isLoading}
             >
-              - Decrease
+              {isLoading ? '...' : '- Decrease'}
             </Button>
 
             <div className="counter-display">
@@ -96,9 +162,10 @@ function App() {
             <Button
               intent="primary"
               size="lg"
-              onClick={() => setCount(count + 1)}
+              onClick={() => handleButtonClick(() => setCount(count + 1))}
+              disabled={isLoading}
             >
-              + Increase
+              {isLoading ? '...' : '+ Increase'}
             </Button>
           </div>
         </div>
@@ -116,7 +183,14 @@ function App() {
             </div>
             <div className="info-item">
               <h4>Current Theme</h4>
-              <p>Light (Core Theme)</p>
+              <p>{currentThemeName === 'core' ? 'Modern Blue (Core)' : 'Retro Orange (Retro)'}</p>
+              <div className="theme-colors">
+                <div
+                  className="color-swatch"
+                  style={{ backgroundColor: currentTheme.tokens.color.palette.primary[500] }}
+                ></div>
+                <span>Primary: {currentTheme.tokens.color.palette.primary[500]}</span>
+              </div>
             </div>
             <div className="info-item">
               <h4>Architecture</h4>
