@@ -42,6 +42,12 @@ export const PROCESS_STEP_CONFIGS: ProcessStepConfig[] = [
     validatorType: "provider"
   },
   {
+    title: "🔘 BUTTON LAYER",
+    description: "Final button component integration",
+    packages: ["@damarkuncoro/agnostic-ui-provider-react"],
+    validatorType: "button"
+  },
+  {
     title: "🎨 FINAL RENDER",
     description: "Complete button rendering dengan theme",
     packages: ["All packages integrated"],

@@ -10,6 +10,7 @@ import {
   ThemeLayerValidator,
   SkinLayerValidator,
   ProviderLayerValidator,
+  ButtonLayerValidator,
   RenderLayerValidator
 } from './validators'
 
@@ -34,6 +35,8 @@ export class ValidatorFactory {
         return new SkinLayerValidator(logMessage)
       case 'provider':
         return new ProviderLayerValidator(logMessage)
+      case 'button':
+        return new ButtonLayerValidator(logMessage)
       case 'render':
         return new RenderLayerValidator(logMessage)
       default:
