@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { UiProvider, Button } from '@damarkuncoro/agnostic-ui-provider-react'
+import { UiProvider, Button, Icon } from '@damarkuncoro/agnostic-ui-provider-react'
 import { themeCore } from '@damarkuncoro/agnostic-ui-theme-core'
 import './App.css'
 
@@ -120,6 +120,26 @@ function App() {
                 ))}
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="demo-section">
+          <h2>🎯 Icon Components</h2>
+          <div className="icon-demo">
+            <div className="icon-grid">
+              {['chevron-down', 'chevron-up', 'close', 'check', 'plus', 'search', 'user', 'settings'].map(iconName => (
+                <div key={iconName} className="icon-item">
+                  <Icon name={iconName} size="lg" />
+                  <span>{iconName}</span>
+                </div>
+              ))}
+            </div>
+            <div className="icon-sizes">
+              <h3>Icon Sizes:</h3>
+              {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
+                <Icon key={size} name="check" size={size} />
+              ))}
+            </div>
           </div>
         </div>
 

@@ -144,6 +144,52 @@
   margin-top: 0.5rem;
 }
 
+.icon-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  text-align: center;
+}
+
+.icon-item span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.icon-sizes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.icon-sizes h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #374151;
+  min-width: 100px;
+}
+
 .input-demo {
   max-width: 400px;
   margin: 0 auto;
