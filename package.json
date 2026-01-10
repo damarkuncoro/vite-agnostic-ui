@@ -12,7 +12,10 @@
   "dependencies": {
     "@damarkuncoro/agnostic-ui-contract-core": "workspace:*",
     "@damarkuncoro/agnostic-ui-provider-react": "workspace:*",
+    "@damarkuncoro/agnostic-ui-skin-tailwind": "workspace:*",
     "@damarkuncoro/agnostic-ui-theme-core": "workspace:*",
+    "@damarkuncoro/agnostic-ui-base-button": "workspace:*",
+    "@damarkuncoro/agnostic-ui-base-button-process": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

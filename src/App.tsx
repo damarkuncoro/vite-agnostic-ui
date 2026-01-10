@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { UiProvider, Button, Icon } from '@damarkuncoro/agnostic-ui-provider-react'
 import { themeCore } from '@damarkuncoro/agnostic-ui-theme-core'
 import './App.css'
+import ButtonProcessDemo from './ButtonProcessDemo'
 
 function App() {
   const [count, setCount] = useState(0)
   const [inputValue, setInputValue] = useState('')
   const [currentThemeName, setCurrentThemeName] = useState<'core' | 'retro'>('core')
   const [isLoading, setIsLoading] = useState(false)
+  const [currentPage, setCurrentPage] = useState<'main' | 'button-process'>('main')
 
   // Local arrays for demo (normally imported from contract-core)
   const uiSizes = ['xs', 'sm', 'md', 'lg', 'xl']
@@ -71,12 +73,33 @@ function App() {
 
   const currentTheme = themes[currentThemeName]
 
+  // Render different pages based on currentPage
+  if (currentPage === 'button-process') {
+    return <ButtonProcessDemo />
+  }
+
   return (
     <UiProvider theme={currentTheme}>
       <div className="app-container">
         <div className="header">
           <h1>🚀 Agnostic UI Demo</h1>
           <p>Framework-agnostic, type-safe component system</p>
+
+          {/* Page Navigation */}
+          <div className="page-navigation">
+            <button
+              className={`nav-btn ${currentPage === 'main' ? 'active' : ''}`}
+              onClick={() => setCurrentPage('main')}
+            >
+              Main Demo
+            </button>
+            <button
+              className={`nav-btn ${currentPage === 'button-process' ? 'active' : ''}`}
+              onClick={() => setCurrentPage('button-process')}
+            >
+              🔬 Button Process Demo
+            </button>
+          </div>
 
           {/* Theme Switcher */}
           <div className="theme-switcher">
